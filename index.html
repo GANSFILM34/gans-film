@@ -36,6 +36,8 @@
         body {
             line-height: 1.65;
             overflow-x: hidden;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
 
         /* Üst Navigasyon */
@@ -45,13 +47,14 @@
             left: 0;
             width: 100%;
             z-index: 1000;
-            background: rgba(7, 7, 7, 0.92);
+            background: rgba(7, 7, 7, 0.94);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border);
-            padding: 1.15rem 4%;
+            padding: 1rem 4%;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 0.75rem;
         }
 
         .logo-box {
@@ -63,6 +66,7 @@
             flex-direction: column;
             align-items: center;
             line-height: 1;
+            flex-shrink: 0;
             transition: background 0.25s, color 0.25s;
         }
 
@@ -115,13 +119,14 @@
             border: 1px solid var(--border-light);
             font-size: 0.72rem;
             letter-spacing: 0.1em;
+            flex-shrink: 0;
         }
 
         .lang-btn {
             background: transparent;
             color: var(--text-muted);
             border: none;
-            padding: 5px 10px;
+            padding: 6px 11px;
             cursor: pointer;
             font-family: inherit;
             font-weight: 600;
@@ -143,6 +148,7 @@
         section {
             padding: 6.5rem 0 4.5rem;
             border-bottom: 1px solid var(--border);
+            scroll-margin-top: 76px;
         }
 
         section:last-of-type {
@@ -153,6 +159,8 @@
             display: flex;
             justify-content: space-between;
             align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.5rem;
             margin-bottom: 2.75rem;
         }
 
@@ -284,6 +292,7 @@
             flex-direction: column;
             cursor: pointer;
             position: relative;
+            min-width: 0;
         }
 
         .film-card:hover {
@@ -336,7 +345,8 @@
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            gap: 0.5rem;
+            flex-wrap: wrap;
+            gap: 0.35rem 0.6rem;
         }
 
         .film-title {
@@ -350,17 +360,17 @@
             font-size: 0.76rem;
             color: var(--text-muted);
             text-align: right;
-            white-space: nowrap;
         }
 
         .film-yt-link {
-            font-size: 0.72rem;
-            color: #AAAAAA;
+            font-size: 0.74rem;
+            color: #BBBBBB;
             text-decoration: none;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.05em;
             display: inline-flex;
             align-items: center;
             gap: 4px;
+            padding-top: 2px;
             transition: color 0.2s;
         }
 
@@ -383,6 +393,7 @@
             display: flex;
             flex-direction: column;
             gap: 1rem;
+            min-width: 0;
         }
 
         .campaign-media {
@@ -407,7 +418,7 @@
             background: var(--accent);
             color: var(--bg);
             text-decoration: none;
-            padding: 0.75rem 1.25rem;
+            padding: 0.8rem 1.25rem;
             font-size: 0.78rem;
             font-weight: 600;
             text-transform: uppercase;
@@ -422,6 +433,7 @@
         .campaign-content {
             display: flex;
             flex-direction: column;
+            min-width: 0;
         }
 
         .campaign-tag {
@@ -434,10 +446,10 @@
 
         .campaign-content h2 {
             font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.7rem;
+            font-size: clamp(1.35rem, 2.5vw, 1.7rem);
             font-weight: 600;
             margin-bottom: 0.35rem;
-            line-height: 1.2;
+            line-height: 1.25;
         }
 
         .campaign-role {
@@ -464,7 +476,7 @@
         .campaign-list li {
             font-size: 0.84rem;
             color: var(--text-muted);
-            padding: 0.3rem 0 0.3rem 1.1rem;
+            padding: 0.35rem 0 0.35rem 1.15rem;
             position: relative;
         }
 
@@ -535,7 +547,8 @@
             align-items: center;
             justify-content: center;
             z-index: 2000;
-            padding: 1.5rem;
+            padding: 1rem;
+            overflow-y: auto;
         }
 
         .modal-backdrop.open {
@@ -550,10 +563,13 @@
             display: grid;
             grid-template-columns: 220px 1fr;
             position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
         }
 
         .modal-poster {
             position: relative;
+            background: #141414;
         }
 
         .modal-poster img {
@@ -572,29 +588,35 @@
 
         .modal-close {
             position: absolute;
-            top: 1rem;
-            right: 1.25rem;
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            font-size: 1.5rem;
+            top: 0.75rem;
+            right: 0.9rem;
+            background: rgba(15, 15, 15, 0.85);
+            border: 1px solid var(--border-light);
+            border-radius: 4px;
+            color: var(--text-main);
+            font-size: 1.35rem;
+            width: 34px;
+            height: 34px;
+            line-height: 1;
             cursor: pointer;
-            z-index: 3;
+            z-index: 5;
         }
 
         .modal-close:hover {
-            color: var(--accent);
+            background: var(--accent);
+            color: var(--bg);
         }
 
         .modal-body h3 {
             font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.65rem;
+            font-size: 1.5rem;
             margin-bottom: 0.3rem;
+            padding-right: 2rem;
         }
 
         .modal-meta {
             color: var(--text-muted);
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             text-transform: uppercase;
             letter-spacing: 0.12em;
             margin-bottom: 1rem;
@@ -617,7 +639,7 @@
         }
 
         .modal-links a {
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             color: #E0E0E0;
             text-decoration: none;
             display: flex;
@@ -630,7 +652,6 @@
             color: #FFFFFF;
         }
 
-        /* Responsive Uyumluluk */
         @media (max-width: 1024px) {
             .film-grid {
                 grid-template-columns: repeat(2, 1fr);
@@ -645,22 +666,68 @@
         }
 
         @media (max-width: 680px) {
+            header {
+                padding: 0.85rem 4%;
+            }
+            .nav-right {
+                gap: 0.75rem;
+            }
             nav ul {
                 display: none;
             }
+            section {
+                padding: 4.5rem 0 3rem;
+            }
+            .hero-grid {
+                padding-top: 1.25rem;
+                gap: 2rem;
+            }
+            .hero-subtitle {
+                font-size: 0.88rem;
+                margin-bottom: 1.5rem;
+            }
+            .bio-text {
+                font-size: 0.96rem;
+                line-height: 1.72;
+                margin-bottom: 2rem;
+            }
+            .portrait-box {
+                max-width: 100%;
+                aspect-ratio: 4 / 5;
+            }
             .timeline-grid, .film-grid, .modal-card {
                 grid-template-columns: 1fr;
+                gap: 1.25rem;
+            }
+            .film-meta {
+                padding: 0.9rem 1rem;
+            }
+            .film-title {
+                font-size: 0.95rem;
+            }
+            .film-role {
+                text-align: left;
+                font-size: 0.72rem;
             }
             .modal-poster {
-                max-height: 280px;
+                max-height: 220px;
                 overflow: hidden;
+            }
+            .modal-body {
+                padding: 1.35rem;
+                justify-content: flex-start;
             }
             .timeline-item {
                 grid-template-columns: 1fr;
                 gap: 0.2rem;
             }
             .campaign-box {
-                padding: 1.5rem;
+                padding: 1.25rem;
+                gap: 1.5rem;
+            }
+            footer {
+                padding: 3.5rem 4% 3rem;
+                gap: 2rem;
             }
             .footer-right {
                 align-items: flex-start;
@@ -693,18 +760,17 @@
     </header>
 
     <main>
-        <!-- BİYOGRAFİ -->
         <section id="biyografi">
             <div class="hero-grid">
                 <div>
                     <span class="section-label" data-tr="Yapımcı / Şirket Sahibi" data-en="Producer / Company Owner">Yapımcı / Şirket Sahibi</span>
                     <h1 class="hero-title">Nuri Sevin</h1>
                     <p class="hero-subtitle" data-tr="GANS FİLM — Sinema &amp; Reklam Yapımı" data-en="GANS FILM — Feature Film &amp; Commercial Production">GANS FİLM — Sinema &amp; Reklam Yapımı</p>
-                    
-                    <p class="bio-text" 
-                       data-tr="Nuri Sevin, ekonomi eğitiminin ardından araştırma, yayıncılık ve finans alanlarında edindiği deneyimi sinema ve reklam yapımına taşıyan deneyimli bir yapımcıdır[cite: 1]. 1998 yılından bu yana uzun metraj film, reklam filmi, müzik klibi ve içerik geliştirme alanlarında üretim yapmaktadır[cite: 1]. Yapım süreçlerini proje geliştirme, bütçe, planlama ve uygulama ekseninde yöneten Sevin, Türkiye sinema ve reklam sektöründe farklı ölçeklerde güçlü projelere imza atmıştır[cite: 1]."
-                       data-en="Following his education in economics, Nuri Sevin is an experienced producer who brought his background in research, publishing, and finance into film and commercial production[cite: 1]. Since 1998, he has produced feature films, commercials, music videos, and original content development[cite: 1]. Managing production workflows across project development, budgeting, planning, and execution, Sevin has delivered high-impact projects across various scales in the Turkish cinema and advertising industries[cite: 1].">
-                        Nuri Sevin, ekonomi eğitiminin ardından araştırma, yayıncılık ve finans alanlarında edindiği deneyimi sinema ve reklam yapımına taşıyan deneyimli bir yapımcıdır[cite: 1]. 1998 yılından bu yana uzun metraj film, reklam filmi, müzik klibi ve içerik geliştirme alanlarında üretim yapmaktadır[cite: 1]. Yapım süreçlerini proje geliştirme, bütçe, planlama ve uygulama ekseninde yöneten Sevin, Türkiye sinema ve reklam sektöründe farklı ölçeklerde güçlü projelere imza atmıştır[cite: 1].
+
+                    <p class="bio-text"
+                       data-tr="Nuri Sevin, ekonomi eğitiminin ardından araştırma, yayıncılık ve finans alanlarında edindiği deneyimi sinema ve reklam yapımına taşıyan deneyimli bir yapımcıdır. 1998 yılından bu yana uzun metraj film, reklam filmi, müzik klibi ve içerik geliştirme alanlarında üretim yapmaktadır. Yapım süreçlerini proje geliştirme, bütçe, planlama ve uygulama ekseninde yöneten Sevin, Türkiye sinema ve reklam sektöründe farklı ölçeklerde güçlü projelere imza atmıştır."
+                       data-en="Following his education in economics, Nuri Sevin is an experienced producer who brought his background in research, publishing, and finance into film and commercial production. Since 1998, he has produced feature films, commercials, music videos, and original content development. Managing production workflows across project development, budgeting, planning, and execution, Sevin has delivered high-impact projects across various scales in the Turkish cinema and advertising industries.">
+                        Nuri Sevin, ekonomi eğitiminin ardından araştırma, yayıncılık ve finans alanlarında edindiği deneyimi sinema ve reklam yapımına taşıyan deneyimli bir yapımcıdır. 1998 yılından bu yana uzun metraj film, reklam filmi, müzik klibi ve içerik geliştirme alanlarında üretim yapmaktadır. Yapım süreçlerini proje geliştirme, bütçe, planlama ve uygulama ekseninde yöneten Sevin, Türkiye sinema ve reklam sektöründe farklı ölçeklerde güçlü projelere imza atmıştır.
                     </p>
 
                     <div class="timeline-grid">
@@ -714,7 +780,7 @@
                                 <span class="timeline-year">1984 – 1990</span>
                                 <div class="timeline-desc">
                                     <strong data-tr="Boğaziçi Üniversitesi" data-en="Boğaziçi University">Boğaziçi Üniversitesi</strong>
-                                    <span data-tr="İİBF Ekonomi Bölümü" data-en="Faculty of Economics and Administrative Sciences, Economics">İİBF Ekonomi Bölümü[cite: 1]</span>
+                                    <span data-tr="İİBF Ekonomi Bölümü" data-en="Faculty of Economics and Administrative Sciences, Economics">İİBF Ekonomi Bölümü</span>
                                 </div>
                             </div>
                             <div class="timeline-item">
@@ -730,21 +796,21 @@
                             <div class="timeline-item">
                                 <span class="timeline-year">1996 – 1998</span>
                                 <div class="timeline-desc">
-                                    <strong data-tr="Şahsi Portföy Yönetimi" data-en="Private Portfolio Management">Şahsi Portföy Yönetimi[cite: 1]</strong>
+                                    <strong data-tr="Şahsi Portföy Yönetimi" data-en="Private Portfolio Management">Şahsi Portföy Yönetimi</strong>
                                 </div>
                             </div>
                             <div class="timeline-item">
                                 <span class="timeline-year">1992 – 1996</span>
                                 <div class="timeline-desc">
                                     <strong data-tr="Ekonomi ve Borsa Dergileri" data-en="Economy &amp; Stock Exchange Magazines">Ekonomi ve Borsa Dergileri</strong>
-                                    <span data-tr="Yayın Yönetmenliği" data-en="Editorial Director">Yayın Yönetmenliği[cite: 1]</span>
+                                    <span data-tr="Yayın Yönetmenliği" data-en="Editorial Director">Yayın Yönetmenliği</span>
                                 </div>
                             </div>
                             <div class="timeline-item">
                                 <span class="timeline-year">1990 – 1992</span>
                                 <div class="timeline-desc">
                                     <strong>TÜSİAD</strong>
-                                    <span>Senior Research Expert[cite: 1]</span>
+                                    <span>Senior Research Expert</span>
                                 </div>
                             </div>
                         </div>
@@ -752,12 +818,11 @@
                 </div>
 
                 <div class="portrait-box">
-                    <img src="images/nuri-sevin.jpg" alt="Nuri Sevin - Yapımcı">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80" alt="Nuri Sevin - Yapımcı">
                 </div>
             </div>
         </section>
 
-        <!-- FİLM & REKLAM KARİYERİ -->
         <section id="kariyer">
             <div class="section-header">
                 <span class="section-label" data-tr="Film ve Reklam Kariyeri" data-en="Film &amp; Commercial Career">Film ve Reklam Kariyeri</span>
@@ -769,14 +834,14 @@
                         <span class="timeline-year">2021 – ...</span>
                         <div class="timeline-desc">
                             <strong data-tr="GANS FİLM — Yapımcı ve Şirket Sahibi" data-en="GANS FILM — Producer &amp; Owner">GANS FİLM — Yapımcı ve Şirket Sahibi</strong>
-                            <span data-tr="Proje geliştirme, bütçeleme, planlama ve çekim süreçlerinin tüm aşamalarını yönetmektedir." data-en="Manages all stages of project development, budgeting, planning, and shooting processes.">Proje geliştirme, bütçeleme, planlama ve çekim süreçlerinin tüm aşamalarını yönetmektedir[cite: 2].</span>
+                            <span data-tr="Proje geliştirme, bütçeleme, planlama ve çekim süreçlerinin tüm aşamalarını yönetmektedir." data-en="Manages all stages of project development, budgeting, planning, and shooting processes.">Proje geliştirme, bütçeleme, planlama ve çekim süreçlerinin tüm aşamalarını yönetmektedir.</span>
                         </div>
                     </div>
                     <div class="timeline-item">
                         <span class="timeline-year">2010 – 2020</span>
                         <div class="timeline-desc">
                             <strong data-tr="Freelance Yapımcı" data-en="Freelance Producer">Freelance Yapımcı</strong>
-                            <span>Ayla (2017), Müslüm (2018), Naim (2019), Feride (2019)[cite: 2]</span>
+                            <span>Ayla (2017), Müslüm (2018), Naim (2019), Feride (2019)</span>
                         </div>
                     </div>
                 </div>
@@ -787,144 +852,142 @@
                         <span class="timeline-year">2005 – 2009</span>
                         <div class="timeline-desc">
                             <strong data-tr="Depo Film — Kurucu Ortak" data-en="Depo Film — Co-Founder">Depo Film — Kurucu Ortak</strong>
-                            <span data-tr="Maximiles, THY, Advantage Card, Beko, Coca-Cola, Anadolu Sigorta TVC yapımları; birçok yabancı yönetmenin Türkiye reklam sektörüne kazandırılmasına katkı." data-en="Producer of numerous TVCs for Maximiles, Turkish Airlines, Advantage Card, Beko, Coca-Cola, Anadolu Sigorta; introduced international directors to the Turkish commercial market.">Maximiles, THY, Advantage Card, Beko, Coca-Cola, Anadolu Sigorta TVC yapımları; birçok yabancı yönetmenin Türkiye reklam sektörüne kazandırılmasına katkı[cite: 2].</span>
+                            <span data-tr="Maximiles, THY, Advantage Card, Beko, Coca-Cola, Anadolu Sigorta TVC yapımları; birçok yabancı yönetmenin Türkiye reklam sektörüne kazandırılmasına katkı." data-en="Producer of numerous TVCs for Maximiles, Turkish Airlines, Advantage Card, Beko, Coca-Cola, Anadolu Sigorta; introduced international directors to the Turkish commercial market.">Maximiles, THY, Advantage Card, Beko, Coca-Cola, Anadolu Sigorta TVC yapımları; birçok yabancı yönetmenin Türkiye reklam sektörüne kazandırılmasına katkı.</span>
                         </div>
                     </div>
                     <div class="timeline-item">
                         <span class="timeline-year">1998 – 2005</span>
                         <div class="timeline-desc">
                             <strong data-tr="Böcek Yapım &amp; Böcek Film — Kurucu Ortak" data-en="Böcek Yapım &amp; Böcek Film — Co-Founder">Böcek Yapım &amp; Böcek Film — Kurucu Ortak</strong>
-                            <span data-tr="Vizontele, G.O.R.A, Şans Kapıyı Kırınca, Sınav ve sayısız müzik klibi / TVC yapımcılığı." data-en="Producer for Vizontele, G.O.R.A, Şans Kapıyı Kırınca, Sınav, and numerous music videos &amp; commercials.">Vizontele, G.O.R.A, Şans Kapıyı Kırınca, Sınav ve sayısız müzik klibi / TVC yapımcılığı[cite: 2].</span>
+                            <span data-tr="Vizontele, G.O.R.A, Şans Kapıyı Kırınca, Sınav ve sayısız müzik klibi / TVC yapımcılığı." data-en="Producer for Vizontele, G.O.R.A, Şans Kapıyı Kırınca, Sınav, and numerous music videos &amp; commercials.">Vizontele, G.O.R.A, Şans Kapıyı Kırınca, Sınav ve sayısız müzik klibi / TVC yapımcılığı.</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- SEÇİLMİŞ FİLMLER (AFİŞ VİTRİNİ) -->
         <section id="filmler">
             <div class="section-header">
                 <span class="section-label" data-tr="Seçilmiş Filmografi (2001 – 2019)" data-en="Selected Filmography (2001 – 2019)">Seçilmiş Filmografi (2001 – 2019)</span>
                 <span class="section-label" style="font-size: 0.66rem;" data-tr="Detay için afişe tıklayın" data-en="Click poster for details">Detay için afişe tıklayın</span>
             </div>
             <div class="film-grid">
-                
-                <article class="film-card" onclick="openModal('Vizontele', 'İdari Yapımcı / Executive Producer — 2001', 'images/vizontele.jpg', 'Böcek Yapım &amp; Böcek Film ortaklığı döneminde İdari Yapımcı olarak yer aldığı, Türk sinema tarihinin gişe ve kült yapımlarından biri.', 'http://www.youtube.com/watch?v=v-1UpvGjSaw', '2.79M İzlenme')">
+
+                <article class="film-card" onclick="openModal('Vizontele', 'İdari Yapımcı / Executive Producer — 2001', 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80', 'Böcek Yapım &amp; Böcek Film ortaklığı döneminde İdari Yapımcı olarak yer aldığı, Türk sinema tarihinin gişe ve kült yapımlarından biri.', 'http://www.youtube.com/watch?v=v-1UpvGjSaw', '2.79M İzlenme')">
                     <div class="poster-wrap">
                         <span class="view-badge">2.79M views</span>
-                        <img src="images/vizontele.jpg" alt="Vizontele">
+                        <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80" alt="Vizontele">
                     </div>
                     <div class="film-meta">
                         <div class="film-meta-top">
                             <h3 class="film-title">Vizontele</h3>
-                            <span class="film-role" data-tr="İdari Yapımcı / 2001" data-en="Exec. Producer / 2001">İdari Yapımcı / 2001[cite: 1, 2]</span>
+                            <span class="film-role" data-tr="İdari Yapımcı / 2001" data-en="Exec. Producer / 2001">İdari Yapımcı / 2001</span>
                         </div>
-                        <a href="http://www.youtube.com/watch?v=v-1UpvGjSaw" target="_blank" class="film-yt-link" onclick="event.stopPropagation()">▶ Öne Çıkan Sahne (2.79M)[cite: 7]</a>
+                        <a href="http://www.youtube.com/watch?v=v-1UpvGjSaw" target="_blank" class="film-yt-link" onclick="event.stopPropagation()">▶ Öne Çıkan Sahne (2.79M)</a>
                     </div>
                 </article>
 
-                <article class="film-card" onclick="openModal('G.O.R.A.', 'Yapımcı / Producer — 2004', 'images/gora.jpg', 'Böcek Film bünyesinde Yapımcı olarak hayata geçirilen, yüksek prodüksiyon ölçekli bilimkurgu-komedi filmi.', 'http://www.youtube.com/watch?v=oBJjjvBAAhY', '1.08M İzlenme')">
+                <article class="film-card" onclick="openModal('G.O.R.A.', 'Yapımcı / Producer — 2004', 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80', 'Böcek Film bünyesinde Yapımcı olarak hayata geçirilen, yüksek prodüksiyon ölçekli bilimkurgu-komedi filmi.', 'http://www.youtube.com/watch?v=oBJjjvBAAhY', '1.08M İzlenme')">
                     <div class="poster-wrap">
                         <span class="view-badge">1.08M views</span>
-                        <img src="images/gora.jpg" alt="G.O.R.A.">
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" alt="G.O.R.A.">
                     </div>
                     <div class="film-meta">
                         <div class="film-meta-top">
                             <h3 class="film-title">G.O.R.A.</h3>
-                            <span class="film-role" data-tr="Yapımcı / 2004" data-en="Producer / 2004">Yapımcı / 2004[cite: 1, 2]</span>
+                            <span class="film-role" data-tr="Yapımcı / 2004" data-en="Producer / 2004">Yapımcı / 2004</span>
                         </div>
-                        <a href="http://www.youtube.com/watch?v=oBJjjvBAAhY" target="_blank" class="film-yt-link" onclick="event.stopPropagation()">▶ Öne Çıkan Sahne (1.08M)[cite: 7]</a>
+                        <a href="http://www.youtube.com/watch?v=oBJjjvBAAhY" target="_blank" class="film-yt-link" onclick="event.stopPropagation()">▶ Öne Çıkan Sahne (1.08M)</a>
                     </div>
                 </article>
 
-                <article class="film-card" onclick="openModal('Şans Kapıyı Kırınca', 'İdari Yapımcı / Executive Producer — 2005', 'images/sans-kapiyi-kirinca.jpg', 'Böcek Film döneminde İdari Yapımcı görevini üstlendiği uzun metraj sinema filmi.', 'http://www.youtube.com/watch?v=9e5HYHFZ_BA', '26K İzlenme')">
+                <article class="film-card" onclick="openModal('Şans Kapıyı Kırınca', 'İdari Yapımcı / Executive Producer — 2005', 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=80', 'Böcek Film döneminde İdari Yapımcı görevini üstlendiği uzun metraj sinema filmi.', 'http://www.youtube.com/watch?v=9e5HYHFZ_BA', '26K İzlenme')">
                     <div class="poster-wrap">
                         <span class="view-badge">26K views</span>
-                        <img src="images/sans-kapiyi-kirinca.jpg" alt="Şans Kapıyı Kırınca">
+                        <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=80" alt="Şans Kapıyı Kırınca">
                     </div>
                     <div class="film-meta">
                         <div class="film-meta-top">
                             <h3 class="film-title">Şans Kapıyı Kırınca</h3>
-                            <span class="film-role" data-tr="İdari Yapımcı / 2005" data-en="Exec. Producer / 2005">İdari Yapımcı / 2005[cite: 2]</span>
+                            <span class="film-role" data-tr="İdari Yapımcı / 2005" data-en="Exec. Producer / 2005">İdari Yapımcı / 2005</span>
                         </div>
-                        <a href="http://www.youtube.com/watch?v=9e5HYHFZ_BA" target="_blank" class="film-yt-link" onclick="event.stopPropagation()">▶ Orijinal Fragman (26K)[cite: 7]</a>
+                        <a href="http://www.youtube.com/watch?v=9e5HYHFZ_BA" target="_blank" class="film-yt-link" onclick="event.stopPropagation()">▶ Orijinal Fragman (26K)</a>
                     </div>
                 </article>
 
-                <article class="film-card" onclick="openModal('Sınav', 'Proje Tasarım / Project Design — 2006', 'images/sinav.jpg', 'Proje tasarımını üstlendiği, uluslararası oyuncu kadrosuyla dikkat çeken gençlik ve dram filmi.', 'http://www.youtube.com/watch?v=zHJ15H3ge0Q', '172K İzlenme')">
+                <article class="film-card" onclick="openModal('Sınav', 'Proje Tasarım / Project Design — 2006', 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80', 'Proje tasarımını üstlendiği, uluslararası oyuncu kadrosuyla dikkat çeken gençlik ve dram filmi.', 'http://www.youtube.com/watch?v=zHJ15H3ge0Q', '172K İzlenme')">
                     <div class="poster-wrap">
                         <span class="view-badge">172K views</span>
-                        <img src="images/sinav.jpg" alt="Sınav">
+                        <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80" alt="Sınav">
                     </div>
                     <div class="film-meta">
                         <div class="film-meta-top">
                             <h3 class="film-title">Sınav</h3>
-                            <span class="film-role" data-tr="Proje Tasarım / 2006" data-en="Project Design / 2006">Proje Tasarım / 2006[cite: 2]</span>
+                            <span class="film-role" data-tr="Proje Tasarım / 2006" data-en="Project Design / 2006">Proje Tasarım / 2006</span>
                         </div>
-                        <a href="http://www.youtube.com/watch?v=zHJ15H3ge0Q" target="_blank" class="film-yt-link" onclick="event.stopPropagation()">▶ Final Sahnesi (172K)[cite: 7]</a>
+                        <a href="http://www.youtube.com/watch?v=zHJ15H3ge0Q" target="_blank" class="film-yt-link" onclick="event.stopPropagation()">▶ Final Sahnesi (172K)</a>
                     </div>
                 </article>
 
-                <article class="film-card" onclick="openModal('Ayla', 'Proje Tasarım / Project Design — 2017', 'images/ayla.jpg', 'Proje tasarımını gerçekleştirdiği, Kore Savaşı sırasında yaşanan gerçek bir hikayeyi konu alan uluslararası ölçekli yapım.', 'http://www.youtube.com/watch?v=QoIecm6tmZ8', '233K İzlenme')">
+                <article class="film-card" onclick="openModal('Ayla', 'Proje Tasarım / Project Design — 2017', 'https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=800&q=80', 'Proje tasarımını gerçekleştirdiği, Kore Savaşı sırasında yaşanan gerçek bir hikayeyi konu alan uluslararası ölçekli yapım.', 'http://www.youtube.com/watch?v=QoIecm6tmZ8', '233K İzlenme')">
                     <div class="poster-wrap">
                         <span class="view-badge">233K views</span>
-                        <img src="images/ayla.jpg" alt="Ayla">
+                        <img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=800&q=80" alt="Ayla">
                     </div>
                     <div class="film-meta">
                         <div class="film-meta-top">
                             <h3 class="film-title">Ayla</h3>
-                            <span class="film-role" data-tr="Proje Tasarım / 2017" data-en="Project Design / 2017">Proje Tasarım / 2017[cite: 1, 2]</span>
+                            <span class="film-role" data-tr="Proje Tasarım / 2017" data-en="Project Design / 2017">Proje Tasarım / 2017</span>
                         </div>
-                        <a href="http://www.youtube.com/watch?v=QoIecm6tmZ8" target="_blank" class="film-yt-link" onclick="event.stopPropagation()">▶ Film Sahneleri (233K)[cite: 7]</a>
+                        <a href="http://www.youtube.com/watch?v=QoIecm6tmZ8" target="_blank" class="film-yt-link" onclick="event.stopPropagation()">▶ Film Sahneleri (233K)</a>
                     </div>
                 </article>
 
-                <article class="film-card" onclick="openModal('Müslüm', 'İdari Yapımcı / Executive Producer — 2018', 'images/muslum.jpg', 'İdari Yapımcı olarak yer aldığı, milyonlarca izleyiciye ulaşan biyografik sinema filmi.', 'http://www.youtube.com/watch?v=dEmukYprZrs', '17.1M İzlenme')">
+                <article class="film-card" onclick="openModal('Müslüm', 'İdari Yapımcı / Executive Producer — 2018', 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80', 'İdari Yapımcı olarak yer aldığı, milyonlarca izleyiciye ulaşan biyografik sinema filmi.', 'http://www.youtube.com/watch?v=dEmukYprZrs', '17.1M İzlenme')">
                     <div class="poster-wrap">
                         <span class="view-badge">17.1M views</span>
-                        <img src="images/muslum.jpg" alt="Müslüm">
+                        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80" alt="Müslüm">
                     </div>
                     <div class="film-meta">
                         <div class="film-meta-top">
                             <h3 class="film-title">Müslüm</h3>
-                            <span class="film-role" data-tr="İdari Yapımcı / 2018" data-en="Exec. Producer / 2018">İdari Yapımcı / 2018[cite: 1, 2]</span>
+                            <span class="film-role" data-tr="İdari Yapımcı / 2018" data-en="Exec. Producer / 2018">İdari Yapımcı / 2018</span>
                         </div>
-                        <a href="http://www.youtube.com/watch?v=dEmukYprZrs" target="_blank" class="film-yt-link" onclick="event.stopPropagation()">▶ Film Müziği (17.1M)[cite: 7]</a>
+                        <a href="http://www.youtube.com/watch?v=dEmukYprZrs" target="_blank" class="film-yt-link" onclick="event.stopPropagation()">▶ Film Müziği (17.1M)</a>
                     </div>
                 </article>
 
-                <article class="film-card" onclick="openModal('Cep Herkülü: Naim Süleymanoğlu', 'Uygulayıcı Yapımcı / Line Producer — 2019', 'images/naim.jpg', 'Uygulayıcı Yapımcı görevini üstlendiği, dünya spor tarihinin efsane ismi Naim Süleymanoğlu’nun hayatını anlatan yapım.', 'http://www.youtube.com/watch?v=eYeM8EzClCk', '3.57M İzlenme')">
+                <article class="film-card" onclick="openModal('Cep Herkülü: Naim Süleymanoğlu', 'Uygulayıcı Yapımcı / Line Producer — 2019', 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80', 'Uygulayıcı Yapımcı görevini üstlendiği, dünya spor tarihinin efsane ismi Naim Süleymanoğlu’nun hayatını anlatan yapım.', 'http://www.youtube.com/watch?v=eYeM8EzClCk', '3.57M İzlenme')">
                     <div class="poster-wrap">
                         <span class="view-badge">3.57M views</span>
-                        <img src="images/naim.jpg" alt="Naim">
+                        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80" alt="Naim">
                     </div>
                     <div class="film-meta">
                         <div class="film-meta-top">
                             <h3 class="film-title">Naim</h3>
-                            <span class="film-role" data-tr="Uygulayıcı Yapımcı / 2019" data-en="Line Producer / 2019">Uygulayıcı Yapımcı / 2019[cite: 2]</span>
+                            <span class="film-role" data-tr="Uygulayıcı Yapımcı / 2019" data-en="Line Producer / 2019">Uygulayıcı Yapımcı / 2019</span>
                         </div>
-                        <a href="http://www.youtube.com/watch?v=eYeM8EzClCk" target="_blank" class="film-yt-link" onclick="event.stopPropagation()">▶ Efsane Sahne (3.57M)[cite: 7]</a>
+                        <a href="http://www.youtube.com/watch?v=eYeM8EzClCk" target="_blank" class="film-yt-link" onclick="event.stopPropagation()">▶ Efsane Sahne (3.57M)</a>
                     </div>
                 </article>
 
-                <article class="film-card" onclick="openModal('Feride', 'Yapımcı / Producer — 2019', 'images/feride.jpg', 'Yapımcılığını üstlendiği, 2019 yapımı uzun metraj komedi filmi.', 'http://www.youtube.com/watch?v=b5DlakBW6Fg', '1.73M İzlenme')">
+                <article class="film-card" onclick="openModal('Feride', 'Yapımcı / Producer — 2019', 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=80', 'Yapımcılığını üstlendiği, 2019 yapımı uzun metraj komedi filmi.', 'http://www.youtube.com/watch?v=b5DlakBW6Fg', '1.73M İzlenme')">
                     <div class="poster-wrap">
                         <span class="view-badge">1.73M views</span>
-                        <img src="images/feride.jpg" alt="Feride">
+                        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=80" alt="Feride">
                     </div>
                     <div class="film-meta">
                         <div class="film-meta-top">
                             <h3 class="film-title">Feride</h3>
-                            <span class="film-role" data-tr="Yapımcı / 2019" data-en="Producer / 2019">Yapımcı / 2019[cite: 2]</span>
+                            <span class="film-role" data-tr="Yapımcı / 2019" data-en="Producer / 2019">Yapımcı / 2019</span>
                         </div>
-                        <a href="http://www.youtube.com/watch?v=b5DlakBW6Fg" target="_blank" class="film-yt-link" onclick="event.stopPropagation()">▶ Resmi Fragman (1.73M)[cite: 7]</a>
+                        <a href="http://www.youtube.com/watch?v=b5DlakBW6Fg" target="_blank" class="film-yt-link" onclick="event.stopPropagation()">▶ Resmi Fragman (1.73M)</a>
                     </div>
                 </article>
 
             </div>
         </section>
 
-        <!-- SİYASAL İLETİŞİM KAMPANYALARI -->
         <section id="kampanyalar">
             <div class="section-header">
                 <span class="section-label" data-tr="Siyasal İletişim Kampanyaları Deneyimi" data-en="Political Communication Campaigns Experience">Siyasal İletişim Kampanyaları Deneyimi</span>
@@ -932,43 +995,42 @@
             <div class="campaign-box">
                 <div class="campaign-media-col">
                     <div class="campaign-media">
-                        <img src="images/kampanya-2014.jpg" alt="Millet Eğilmez, Türkiye Yenilmez">
+                        <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1000&q=80" alt="Millet Eğilmez, Türkiye Yenilmez">
                     </div>
                     <a href="http://www.youtube.com/watch?v=eYeM8EzClCk" target="_blank" class="campaign-btn" data-tr="▶ Filmi YouTube'da İzle" data-en="▶ Watch Film on YouTube">▶ Filmi YouTube'da İzle</a>
                 </div>
                 <div class="campaign-content">
-                    <span class="campaign-tag" data-tr="AK Parti | 30 Mart 2014 Yerel Seçimleri" data-en="AK Party | March 30, 2014 Local Elections">AK Parti | 30 Mart 2014 Yerel Seçimleri[cite: 3]</span>
-                    <h2 data-tr="Millet Eğilmez, Türkiye Yenilmez" data-en="The Nation Does Not Bow, Turkey Is Invincible">Millet Eğilmez, Türkiye Yenilmez[cite: 3]</h2>
-                    <div class="campaign-role" data-tr="Nuri Sevin / İdari Yapımcı / 2014" data-en="Nuri Sevin / Executive Producer / 2014">Nuri Sevin / İdari Yapımcı / 2014[cite: 3]</div>
-                    
+                    <span class="campaign-tag" data-tr="AK Parti | 30 Mart 2014 Yerel Seçimleri" data-en="AK Party | March 30, 2014 Local Elections">AK Parti | 30 Mart 2014 Yerel Seçimleri</span>
+                    <h2 data-tr="Millet Eğilmez, Türkiye Yenilmez" data-en="The Nation Does Not Bow, Turkey Is Invincible">Millet Eğilmez, Türkiye Yenilmez</h2>
+                    <div class="campaign-role" data-tr="Nuri Sevin / İdari Yapımcı / 2014" data-en="Nuri Sevin / Executive Producer / 2014">Nuri Sevin / İdari Yapımcı / 2014</div>
+
                     <p data-tr="30 Mart 2014 Yerel Seçimleri kampanyasında yayınlanan film, Türk bayrağını indirmeye çalışan karanlık bir figüre karşı toplumun farklı kesimlerinin bayrağa sahip çıkmasını anlatır. Anlatıya Recep Tayyip Erdoğan'ın sesinden İstiklal Marşı eşlik eder; finalde yükselen büyük Türk bayrağı kampanyanın görsel ve duygusal zirvesini oluşturur."
                        data-en="Released during the March 30, 2014 Local Elections campaign, the commercial depicts diverse segments of society uniting to protect the Turkish flag against a dark figure attempting to lower it. Accompanied by the National Anthem recited by Recep Tayyip Erdoğan, the rising flag in the finale marks the visual and emotional climax of the campaign.">
-                        30 Mart 2014 Yerel Seçimleri kampanyasında yayınlanan film, Türk bayrağını indirmeye çalışan karanlık bir figüre karşı toplumun farklı kesimlerinin bayrağa sahip çıkmasını anlatır[cite: 3]. Anlatıya Recep Tayyip Erdoğan'ın sesinden İstiklal Marşı eşlik eder; finalde yükselen büyük Türk bayrağı kampanyanın görsel ve duygusal zirvesini oluşturur[cite: 3].
+                        30 Mart 2014 Yerel Seçimleri kampanyasında yayınlanan film, Türk bayrağını indirmeye çalışan karanlık bir figüre karşı toplumun farklı kesimlerinin bayrağa sahip çıkmasını anlatır. Anlatıya Recep Tayyip Erdoğan'ın sesinden İstiklal Marşı eşlik eder; finalde yükselen büyük Türk bayrağı kampanyanın görsel ve duygusal zirvesini oluşturur.
                     </p>
                     <p data-tr="Aynı yıl, aynı kampanya içinde bir dizi &quot;Lafa Değil İcraata Bakarım&quot; filmi de üretildi. Toplam 40 film."
                        data-en="In the same year and within the same campaign, a series of &quot;I Look at Actions, Not Words&quot; commercials were also produced (40 films in total).">
-                        Aynı yıl, aynı kampanya içinde bir dizi <strong>"Lafa Değil İcraata Bakarım"</strong> filmi de üretildi. Toplam 40 film[cite: 3].
+                        Aynı yıl, aynı kampanya içinde bir dizi <strong>"Lafa Değil İcraata Bakarım"</strong> filmi de üretildi. Toplam 40 film.
                     </p>
 
                     <ul class="campaign-list">
-                        <li data-tr="Türk bayrağını indirmek isteyen karanlık bir el ve bunun yarattığı tehdit duygusu" data-en="A dark hand attempting to lower the Turkish flag and the sense of threat it creates">Türk bayrağını indirmek isteyen karanlık bir el ve bunun yarattığı tehdit duygusu[cite: 3]</li>
-                        <li data-tr="Çiftçi, öğrenci, genç ve yaşlılardan oluşan halkın bayrağa birlikte sahip çıkması" data-en="Farmers, students, youth, and elders standing together to protect the flag">Çiftçi, öğrenci, genç ve yaşlılardan oluşan halkın bayrağa birlikte sahip çıkması[cite: 3]</li>
-                        <li data-tr="Recep Tayyip Erdoğan'ın sesinden İstiklal Marşı" data-en="The National Anthem narrated by Recep Tayyip Erdoğan">Recep Tayyip Erdoğan'ın sesinden İstiklal Marşı[cite: 3]</li>
-                        <li data-tr="Finalde yükselen büyük Türk bayrağı ve &quot;Millet Eğilmez, Türkiye Yenilmez&quot; mesajı" data-en="The grand Turkish flag rising in the finale with the message &quot;The Nation Does Not Bow, Turkey Is Invincible&quot;">Finalde yükselen büyük Türk bayrağı ve "Millet Eğilmez, Türkiye Yenilmez" mesajı[cite: 3]</li>
+                        <li data-tr="Türk bayrağını indirmek isteyen karanlık bir el ve bunun yarattığı tehdit duygusu" data-en="A dark hand attempting to lower the Turkish flag and the sense of threat it creates">Türk bayrağını indirmek isteyen karanlık bir el ve bunun yarattığı tehdit duygusu</li>
+                        <li data-tr="Çiftçi, öğrenci, genç ve yaşlılardan oluşan halkın bayrağa birlikte sahip çıkması" data-en="Farmers, students, youth, and elders standing together to protect the flag">Çiftçi, öğrenci, genç ve yaşlılardan oluşan halkın bayrağa birlikte sahip çıkması</li>
+                        <li data-tr="Recep Tayyip Erdoğan'ın sesinden İstiklal Marşı" data-en="The National Anthem narrated by Recep Tayyip Erdoğan">Recep Tayyip Erdoğan'ın sesinden İstiklal Marşı</li>
+                        <li data-tr="Finalde yükselen büyük Türk bayrağı ve &quot;Millet Eğilmez, Türkiye Yenilmez&quot; mesajı" data-en="The grand Turkish flag rising in the finale with the message &quot;The Nation Does Not Bow, Turkey Is Invincible&quot;">Finalde yükselen büyük Türk bayrağı ve "Millet Eğilmez, Türkiye Yenilmez" mesajı</li>
                     </ul>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- İLETİŞİM -->
     <footer id="iletisim">
         <div class="contact-info">
             <span class="section-label" style="margin-bottom: 0.75rem;" data-tr="İletişim" data-en="Contact">İletişim</span>
             <h2>Nuri Sevin</h2>
             <div class="contact-phones">
-                <a href="tel:+905321623682">0532 162 36 82</a>[cite: 3]
-                <a href="tel:+905322445053">0532 244 50 53</a>[cite: 3]
+                <a href="tel:+905321623682">0532 162 36 82</a>
+                <a href="tel:+905322445053">0532 244 50 53</a>
             </div>
         </div>
         <div class="footer-right">
@@ -982,7 +1044,6 @@
         </div>
     </footer>
 
-    <!-- FİLM DETAY MODAL -->
     <div class="modal-backdrop" id="filmModal" onclick="closeModal(event)">
         <div class="modal-card">
             <button class="modal-close" onclick="document.getElementById('filmModal').classList.remove('open')">&times;</button>
@@ -1014,11 +1075,11 @@
             document.getElementById('modalRole').textContent = role;
             document.getElementById('modalImg').src = img;
             document.getElementById('modalDesc').textContent = desc;
-            
+
             const linkContainer = document.getElementById('modalLinksContainer');
             const watchText = document.documentElement.lang === 'en' ? 'Watch on YouTube' : 'YouTube\'da İzle';
             linkContainer.innerHTML = `<a href="${ytUrl}" target="_blank">▶ ${watchText} (${ytLabel})</a>`;
-            
+
             document.getElementById('filmModal').classList.add('open');
         }
 
