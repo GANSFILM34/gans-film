@@ -40,7 +40,6 @@
             overflow-wrap: break-word;
         }
 
-        /* Üst Navigasyon */
         header {
             position: fixed;
             top: 0;
@@ -138,7 +137,6 @@
             color: var(--bg);
         }
 
-        /* Ana Kapsayıcı */
         main {
             max-width: 1380px;
             margin: 0 auto;
@@ -172,7 +170,6 @@
             display: block;
         }
 
-        /* Hero & Biyografi Bölümü */
         .hero-grid {
             display: grid;
             grid-template-columns: 1.35fr 0.85fr;
@@ -230,7 +227,6 @@
             filter: grayscale(0%);
         }
 
-        /* Kronoloji Izgarası */
         .timeline-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -277,7 +273,6 @@
             line-height: 1.55;
         }
 
-        /* Seçilmiş Filmler Grid Showcase */
         .film-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -378,7 +373,6 @@
             color: #FFFFFF;
         }
 
-        /* Siyasal İletişim Kampanyaları */
         .campaign-box {
             display: grid;
             grid-template-columns: 1fr 1.15fr;
@@ -487,7 +481,6 @@
             color: var(--accent);
         }
 
-        /* İletişim / Footer */
         footer {
             padding: 5rem 4% 4.5rem;
             max-width: 1380px;
@@ -537,7 +530,6 @@
             text-transform: uppercase;
         }
 
-        /* Film Detay Modal */
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -818,7 +810,7 @@
                 </div>
 
                 <div class="portrait-box">
-                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80" alt="Nuri Sevin - Yapımcı">
+                    <img src="images/nuri-sevin.jpg" alt="Nuri Sevin - Yapımcı" onerror="this.style.display='none'">
                 </div>
             </div>
         </section>
@@ -873,10 +865,10 @@
             </div>
             <div class="film-grid">
 
-                <article class="film-card" onclick="openModal('Vizontele', 'İdari Yapımcı / Executive Producer — 2001', 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80', 'Böcek Yapım &amp; Böcek Film ortaklığı döneminde İdari Yapımcı olarak yer aldığı, Türk sinema tarihinin gişe ve kült yapımlarından biri.', 'http://www.youtube.com/watch?v=v-1UpvGjSaw', '2.79M İzlenme')">
+                <article class="film-card" onclick="openModal('Vizontele', 'İdari Yapımcı / Executive Producer — 2001', 'images/vizontele.jpg', 'Böcek Yapım &amp; Böcek Film ortaklığı döneminde İdari Yapımcı olarak yer aldığı, Türk sinema tarihinin gişe ve kült yapımlarından biri.', 'http://www.youtube.com/watch?v=v-1UpvGjSaw', '2.79M İzlenme')">
                     <div class="poster-wrap">
                         <span class="view-badge">2.79M views</span>
-                        <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80" alt="Vizontele">
+                        <img src="images/vizontele.jpg" alt="Vizontele" onerror="this.style.display='none'">
                     </div>
                     <div class="film-meta">
                         <div class="film-meta-top">
@@ -887,10 +879,10 @@
                     </div>
                 </article>
 
-                <article class="film-card" onclick="openModal('G.O.R.A.', 'Yapımcı / Producer — 2004', 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80', 'Böcek Film bünyesinde Yapımcı olarak hayata geçirilen, yüksek prodüksiyon ölçekli bilimkurgu-komedi filmi.', 'http://www.youtube.com/watch?v=oBJjjvBAAhY', '1.08M İzlenme')">
+                <article class="film-card" onclick="openModal('G.O.R.A.', 'Yapımcı / Producer — 2004', 'images/gora.jpg', 'Böcek Film bünyesinde Yapımcı olarak hayata geçirilen, yüksek prodüksiyon ölçekli bilimkurgu-komedi filmi.', 'http://www.youtube.com/watch?v=oBJjjvBAAhY', '1.08M İzlenme')">
                     <div class="poster-wrap">
                         <span class="view-badge">1.08M views</span>
-                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" alt="G.O.R.A.">
+                        <img src="images/gora.jpg" alt="G.O.R.A." onerror="this.style.display='none'">
                     </div>
                     <div class="film-meta">
                         <div class="film-meta-top">
@@ -901,10 +893,10 @@
                     </div>
                 </article>
 
-                <article class="film-card" onclick="openModal('Şans Kapıyı Kırınca', 'İdari Yapımcı / Executive Producer — 2005', 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=80', 'Böcek Film döneminde İdari Yapımcı görevini üstlendiği uzun metraj sinema filmi.', 'http://www.youtube.com/watch?v=9e5HYHFZ_BA', '26K İzlenme')">
+                <article class="film-card" onclick="openModal('Şans Kapıyı Kırınca', 'İdari Yapımcı / Executive Producer — 2005', 'images/sans-kapiyi-kirinca.jpg', 'Böcek Film döneminde İdari Yapımcı görevini üstlendiği uzun metraj sinema filmi.', 'http://www.youtube.com/watch?v=9e5HYHFZ_BA', '26K İzlenme')">
                     <div class="poster-wrap">
                         <span class="view-badge">26K views</span>
-                        <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=80" alt="Şans Kapıyı Kırınca">
+                        <img src="images/sans-kapiyi-kirinca.jpg" alt="Şans Kapıyı Kırınca" onerror="this.style.display='none'">
                     </div>
                     <div class="film-meta">
                         <div class="film-meta-top">
@@ -915,10 +907,10 @@
                     </div>
                 </article>
 
-                <article class="film-card" onclick="openModal('Sınav', 'Proje Tasarım / Project Design — 2006', 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80', 'Proje tasarımını üstlendiği, uluslararası oyuncu kadrosuyla dikkat çeken gençlik ve dram filmi.', 'http://www.youtube.com/watch?v=zHJ15H3ge0Q', '172K İzlenme')">
+                <article class="film-card" onclick="openModal('Sınav', 'Proje Tasarım / Project Design — 2006', 'images/sinav.jpg', 'Proje tasarımını üstlendiği, uluslararası oyuncu kadrosuyla dikkat çeken gençlik ve dram filmi.', 'http://www.youtube.com/watch?v=zHJ15H3ge0Q', '172K İzlenme')">
                     <div class="poster-wrap">
                         <span class="view-badge">172K views</span>
-                        <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80" alt="Sınav">
+                        <img src="images/sinav.jpg" alt="Sınav" onerror="this.style.display='none'">
                     </div>
                     <div class="film-meta">
                         <div class="film-meta-top">
@@ -929,10 +921,10 @@
                     </div>
                 </article>
 
-                <article class="film-card" onclick="openModal('Ayla', 'Proje Tasarım / Project Design — 2017', 'https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=800&q=80', 'Proje tasarımını gerçekleştirdiği, Kore Savaşı sırasında yaşanan gerçek bir hikayeyi konu alan uluslararası ölçekli yapım.', 'http://www.youtube.com/watch?v=QoIecm6tmZ8', '233K İzlenme')">
+                <article class="film-card" onclick="openModal('Ayla', 'Proje Tasarım / Project Design — 2017', 'images/ayla.jpg', 'Proje tasarımını gerçekleştirdiği, Kore Savaşı sırasında yaşanan gerçek bir hikayeyi konu alan uluslararası ölçekli yapım.', 'http://www.youtube.com/watch?v=QoIecm6tmZ8', '233K İzlenme')">
                     <div class="poster-wrap">
                         <span class="view-badge">233K views</span>
-                        <img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=800&q=80" alt="Ayla">
+                        <img src="images/ayla.jpg" alt="Ayla" onerror="this.style.display='none'">
                     </div>
                     <div class="film-meta">
                         <div class="film-meta-top">
@@ -943,10 +935,10 @@
                     </div>
                 </article>
 
-                <article class="film-card" onclick="openModal('Müslüm', 'İdari Yapımcı / Executive Producer — 2018', 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80', 'İdari Yapımcı olarak yer aldığı, milyonlarca izleyiciye ulaşan biyografik sinema filmi.', 'http://www.youtube.com/watch?v=dEmukYprZrs', '17.1M İzlenme')">
+                <article class="film-card" onclick="openModal('Müslüm', 'İdari Yapımcı / Executive Producer — 2018', 'images/muslum.jpg', 'İdari Yapımcı olarak yer aldığı, milyonlarca izleyiciye ulaşan biyografik sinema filmi.', 'http://www.youtube.com/watch?v=dEmukYprZrs', '17.1M İzlenme')">
                     <div class="poster-wrap">
                         <span class="view-badge">17.1M views</span>
-                        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80" alt="Müslüm">
+                        <img src="images/muslum.jpg" alt="Müslüm" onerror="this.style.display='none'">
                     </div>
                     <div class="film-meta">
                         <div class="film-meta-top">
@@ -957,10 +949,10 @@
                     </div>
                 </article>
 
-                <article class="film-card" onclick="openModal('Cep Herkülü: Naim Süleymanoğlu', 'Uygulayıcı Yapımcı / Line Producer — 2019', 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80', 'Uygulayıcı Yapımcı görevini üstlendiği, dünya spor tarihinin efsane ismi Naim Süleymanoğlu’nun hayatını anlatan yapım.', 'http://www.youtube.com/watch?v=eYeM8EzClCk', '3.57M İzlenme')">
+                <article class="film-card" onclick="openModal('Cep Herkülü: Naim Süleymanoğlu', 'Uygulayıcı Yapımcı / Line Producer — 2019', 'images/naim.jpg', 'Uygulayıcı Yapımcı görevini üstlendiği, dünya spor tarihinin efsane ismi Naim Süleymanoğlu’nun hayatını anlatan yapım.', 'http://www.youtube.com/watch?v=eYeM8EzClCk', '3.57M İzlenme')">
                     <div class="poster-wrap">
                         <span class="view-badge">3.57M views</span>
-                        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80" alt="Naim">
+                        <img src="images/naim.jpg" alt="Naim" onerror="this.style.display='none'">
                     </div>
                     <div class="film-meta">
                         <div class="film-meta-top">
@@ -971,10 +963,10 @@
                     </div>
                 </article>
 
-                <article class="film-card" onclick="openModal('Feride', 'Yapımcı / Producer — 2019', 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=80', 'Yapımcılığını üstlendiği, 2019 yapımı uzun metraj komedi filmi.', 'http://www.youtube.com/watch?v=b5DlakBW6Fg', '1.73M İzlenme')">
+                <article class="film-card" onclick="openModal('Feride', 'Yapımcı / Producer — 2019', 'images/feride.jpg', 'Yapımcılığını üstlendiği, 2019 yapımı uzun metraj komedi filmi.', 'http://www.youtube.com/watch?v=b5DlakBW6Fg', '1.73M İzlenme')">
                     <div class="poster-wrap">
                         <span class="view-badge">1.73M views</span>
-                        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=80" alt="Feride">
+                        <img src="images/feride.jpg" alt="Feride" onerror="this.style.display='none'">
                     </div>
                     <div class="film-meta">
                         <div class="film-meta-top">
@@ -995,7 +987,7 @@
             <div class="campaign-box">
                 <div class="campaign-media-col">
                     <div class="campaign-media">
-                        <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1000&q=80" alt="Millet Eğilmez, Türkiye Yenilmez">
+                        <img src="images/kampanya-2014.jpg" alt="Millet Eğilmez, Türkiye Yenilmez" onerror="this.style.display='none'">
                     </div>
                     <a href="http://www.youtube.com/watch?v=eYeM8EzClCk" target="_blank" class="campaign-btn" data-tr="▶ Filmi YouTube'da İzle" data-en="▶ Watch Film on YouTube">▶ Filmi YouTube'da İzle</a>
                 </div>
@@ -1048,7 +1040,7 @@
         <div class="modal-card">
             <button class="modal-close" onclick="document.getElementById('filmModal').classList.remove('open')">&times;</button>
             <div class="modal-poster">
-                <img id="modalImg" src="" alt="">
+                <img id="modalImg" src="" alt="" onerror="this.style.display='none'">
             </div>
             <div class="modal-body">
                 <h3 id="modalTitle"></h3>
@@ -1073,7 +1065,9 @@
         function openModal(title, role, img, desc, ytUrl, ytLabel) {
             document.getElementById('modalTitle').textContent = title;
             document.getElementById('modalRole').textContent = role;
-            document.getElementById('modalImg').src = img;
+            const modalImg = document.getElementById('modalImg');
+            modalImg.style.display = 'block';
+            modalImg.src = img;
             document.getElementById('modalDesc').textContent = desc;
 
             const linkContainer = document.getElementById('modalLinksContainer');
